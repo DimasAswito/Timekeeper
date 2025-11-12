@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple TimeKeeper</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            noir: {
+              900: '#0a0a0a',
+              800: '#1a1a1a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-noir-900 min-h-screen flex items-center justify-center text-white transition-colors duration-300">
+  <div id="app" class="w-full max-w-md mx-auto p-6">
+    <div id="input-screen" class="text-center">
+      <h1 class="text-3xl font-bold mb-8">TimeKeeper</h1>
+      <div class="flex justify-center gap-6 mb-8">
+        <div>
+          <label for="minutes" class="block text-lg mb-2">Minutes</label>
+          <input type="number" id="minutes" min="0" max="59" value="0"
+            class="bg-noir-800 text-white text-center text-2xl w-24 py-2 px-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div>
+          <label for="seconds" class="block text-lg mb-2">Seconds</label>
+          <input type="number" id="seconds" min="0" max="59" value="0"
+            class="bg-noir-800 text-white text-center text-2xl w-24 py-2 px-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+      </div>
+
+      <button id="start-btn"
+        class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full text-lg transition-colors duration-200 flex items-center mx-auto">
+        <i data-feather="play" class="mr-2"></i> Start Timer
+      </button>
+    </div>
+
+
+    <div id="timer-screen" class="hidden text-center">
+      <div id="time-display" class="text-8xl font-mono font-bold tracking-tighter my-12">00:00</div>
+      <div class="flex justify-center space-x-4" id="control-buttons">
+        <button id="pause-btn"
+          class="bg-noir-800 hover:bg-noir-700 text-white font-bold py-3 px-6 rounded-full transition-colors duration-200 flex items-center">
+          <i data-feather="pause" class="mr-2"></i> Pause
+        </button>
+        <button id="reset-btn"
+          class="bg-noir-800 hover:bg-noir-700 text-white font-bold py-3 px-6 rounded-full transition-colors duration-200 flex items-center">
+          <i data-feather="rotate-ccw" class="mr-2"></i> Reset
+        </button>
+        <button id="fullscreen-btn"
+          class="bg-noir-800 hover:bg-noir-700 text-white font-bold py-3 px-6 rounded-full transition-colors duration-200 flex items-center">
+          <i data-feather="maximize" class="mr-2"></i> Fullscreen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    feather.replace();
+  </script>
+</body>
+
+</html>
